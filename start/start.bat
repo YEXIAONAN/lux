@@ -1,5 +1,5 @@
 @echo off
-rem EasyTalk 一键启动脚本（Windows，双击运行）
+rem Lux 一键启动脚本（Windows，双击运行）
 setlocal
 chcp 65001 >nul
 
@@ -13,9 +13,9 @@ rem 首次运行：从示例创建 config.json
 if not exist config.json (
     if exist config.example.json (
         copy /y config.example.json config.json >nul
-        echo [EasyTalk] 已从 config.example.json 创建 config.json，请填入你的 API Key。
+        echo [Lux] 已从 config.example.json 创建 config.json，请填入你的 API Key。
     ) else (
-        echo [EasyTalk] 未找到 config.example.json，请手动创建 config.json。
+        echo [Lux] 未找到 config.example.json，请手动创建 config.json。
         exit /b 1
     )
 )
@@ -24,16 +24,16 @@ rem 首次运行：从示例创建 .env（可选）
 if not exist .env (
     if exist .env.example (
         copy /y .env.example .env >nul
-        echo [EasyTalk] 已从 .env.example 创建 .env。
+        echo [Lux] 已从 .env.example 创建 .env。
     )
 )
 
 rem 定位可执行文件
-if exist easytalk.exe (
-    easytalk.exe
-) else if exist easytalk (
-    easytalk
+if exist lux.exe (
+    lux.exe
+) else if exist lux (
+    lux
 ) else (
-    echo [EasyTalk] 未找到 easytalk 可执行文件，请先构建或下载 Release。
+    echo [Lux] 未找到 lux 可执行文件，请先构建或下载 Release。
     exit /b 1
 )

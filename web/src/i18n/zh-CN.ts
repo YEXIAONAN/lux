@@ -77,7 +77,7 @@ export const zhCN: Record<keyof typeof en, string> = {
   'about.license': '许可证',
   'about.description':
     '一个自托管的 AI 对话工具。无需注册、无需数据库、无需云服务——通过你自己的 API 与不同模型对话。',
-  'about.apiKeyNote': 'API Key 仅保存在 EasyTalk 服务端，不会发送到浏览器。',
+  'about.apiKeyNote': 'API Key 仅保存在 Lux 服务端，不会发送到浏览器。',
 
   // Errors
   'error.invalidKey': 'API Key 无效，请检查 Provider 配置。',

@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"easytalk/internal/buildinfo"
-	"easytalk/internal/config"
+	"lux/internal/buildinfo"
+	"lux/internal/config"
 )
 
 // Server wires up the HTTP routes and serves the frontend assets.

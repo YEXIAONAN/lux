@@ -1,12 +1,12 @@
-# EasyTalk
+# Lux
 
-[![CI](https://github.com/YEXIAONAN/EasyTalk/actions/workflows/ci.yml/badge.svg)](https://github.com/YEXIAONAN/EasyTalk/actions/workflows/ci.yml)
+[![CI](https://github.com/YEXIAONAN/lux/actions/workflows/ci.yml/badge.svg)](https://github.com/YEXIAONAN/lux/actions/workflows/ci.yml)
 
-> EasyTalk is a simple and lightweight self-hosted AI chat client.
+> Lux is a lightweight self-hosted AI chat client by First Light (FL).
 
-> EasyTalk 是一个简单、轻量、自托管的 AI 对话工具，通过统一界面连接你自己的 AI API。
+> Lux 是一个简单、轻量、自托管的 AI 对话工具，通过统一界面连接你自己的 AI API。
 
-EasyTalk 不是平台，也不是模型管理工具。它的目标只有一个：**让你用自己的 API，在简洁舒服的网页里和不同模型对话。** 单文件部署，无需数据库、无需 Docker、无需云服务。
+Lux 不是平台，也不是模型管理工具。它的目标只有一个：**让你用自己的 API，在简洁舒服的网页里和不同模型对话。** 单文件部署，无需数据库、无需 Docker、无需云服务。
 
 ## Features
 
@@ -30,7 +30,7 @@ EasyTalk 不是平台，也不是模型管理工具。它的目标只有一个�
 
 ### A. 从 GitHub Release 下载（推荐给普通用户）
 
-1. 前往 [Releases](https://github.com/YEXIAONAN/EasyTalk/releases) 下载对应平台的压缩包并解压。
+1. 前往 [Releases](https://github.com/YEXIAONAN/lux/releases) 下载对应平台的压缩包并解压。
 2. 首次运行先复制一份配置示例：
 
    ```bash
@@ -42,8 +42,8 @@ EasyTalk 不是平台，也不是模型管理工具。它的目标只有一个�
 4. 启动：
 
    ```bash
-   ./easytalk                                # macOS / Linux
-   # Windows：双击或运行 easytalk.exe
+   ./lux                                  # macOS / Linux
+   # Windows：双击或运行 lux.exe
    ```
 
 5. 浏览器访问 `http://localhost:8080`。启动时终端会打印本机局域网 IP，手机 / 平板可通过该地址访问。
@@ -102,17 +102,19 @@ make build
 
 ## `.env` Configuration
 
-`.env` 只决定 EasyTalk **如何运行**（示例见 [`.env.example`](.env.example)）：
+`.env` 只决定 Lux **如何运行**（示例见 [`.env.example`](.env.example)）：
 
 ```text
-EASYTALK_HOST=0.0.0.0
-EASYTALK_PORT=8080
-EASYTALK_CONFIG=./config.json
+LUX_HOST=0.0.0.0
+LUX_PORT=8080
+LUX_CONFIG=./config.json
 ```
 
-- `EASYTALK_HOST`：监听地址，`0.0.0.0` 表示允许局域网访问。
-- `EASYTALK_PORT`：监听端口。
-- `EASYTALK_CONFIG`：Provider 配置文件路径。
+- `LUX_HOST`：监听地址，`0.0.0.0` 表示允许局域网访问。
+- `LUX_PORT`：监听端口。
+- `LUX_CONFIG`：Provider 配置文件路径。
+
+升级时可继续使用原有的 `EASYTALK_HOST`、`EASYTALK_PORT` 和 `EASYTALK_CONFIG`。进程环境优先于 `.env`，同一来源中 `LUX_*` 优先。配置文件及浏览器偏好可继续沿用。
 
 `config.json` 决定**可以调用哪些 AI Provider**，二者职责不同，不要混淆。
 
@@ -120,11 +122,11 @@ EASYTALK_CONFIG=./config.json
 
 ## LAN Usage
 
-EasyTalk 默认监听 `0.0.0.0`，同一局域网内的设备可通过 `http://<主机局域网 IP>:8080` 访问。启动时终端会打印本机局域网 IP。
+Lux 默认监听 `0.0.0.0`，同一局域网内的设备可通过 `http://<主机局域网 IP>:8080` 访问。启动时终端会打印本机局域网 IP。
 
 ## Session Behavior
 
-EasyTalk **不保存聊天历史**。聊天只存在于当前浏览器页面内存中，刷新或关闭页面即清空；服务端同样不保存 Conversation History。
+Lux **不保存聊天历史**。聊天只存在于当前浏览器页面内存中，刷新或关闭页面即清空；服务端同样不保存 Conversation History。
 
 这是 Privacy / Simplicity 的**设计选择**，不是 Bug。`Clear Session` 会清空当前消息与用量统计。
 
@@ -147,7 +149,7 @@ Current Session 面板可展示：
 # 后端（需要先构建前端产物 web/dist）
 cd web && npm ci && npm run build
 cd ..
-go run ./cmd/easytalk
+go run ./cmd/lux
 
 # 前端热更新开发（Vite dev server + 代理到 8080）
 cd web && npm run dev
@@ -162,11 +164,11 @@ make build
 等价于：
 
 ```bash
-cd web && npm ci && npm run build        # 构建前端到 web/dist（含 vue-tsc 类型检查）
-go build -o easytalk ./cmd/easytalk      # 将前端资源嵌入单个二进制
+(cd web && npm ci && npm run build)      # 构建前端到 web/dist（含 vue-tsc 类型检查）
+go build -o lux ./cmd/lux                # 将前端资源嵌入单个二进制
 ```
 
-产物 `easytalk` 是一个自包含可执行文件。Vue 仅属于开发 / 构建阶段，最终 Release 用户无需 Node.js。
+产物 `lux` 是一个自包含可执行文件。Vue 仅属于开发 / 构建阶段，最终 Release 用户无需 Node.js。
 
 ## CI
 
@@ -200,20 +202,20 @@ make release-local
 
 | Platform | Architecture | Archive |
 | --- | --- | --- |
-| Windows | AMD64 | `easytalk-vX.Y.Z-windows-amd64.zip` |
-| Windows | ARM64 | `easytalk-vX.Y.Z-windows-arm64.zip` |
-| Linux | AMD64 | `easytalk-vX.Y.Z-linux-amd64.tar.gz` |
-| Linux | ARM64 | `easytalk-vX.Y.Z-linux-arm64.tar.gz` |
-| macOS | Intel | `easytalk-vX.Y.Z-darwin-amd64.tar.gz` |
-| macOS | Apple Silicon | `easytalk-vX.Y.Z-darwin-arm64.tar.gz` |
+| Windows | AMD64 | `lux-vX.Y.Z-windows-amd64.zip` |
+| Windows | ARM64 | `lux-vX.Y.Z-windows-arm64.zip` |
+| Linux | AMD64 | `lux-vX.Y.Z-linux-amd64.tar.gz` |
+| Linux | ARM64 | `lux-vX.Y.Z-linux-arm64.tar.gz` |
+| macOS | Intel | `lux-vX.Y.Z-darwin-amd64.tar.gz` |
+| macOS | Apple Silicon | `lux-vX.Y.Z-darwin-arm64.tar.gz` |
 
 每次 Release 同时提供 `SHA256SUMS.txt`，供下载后校验完整性。
 
 ## Project Structure
 
 ```text
-EasyTalk/
-├── cmd/easytalk/main.go        # 入口：加载 .env/config、启动服务、优雅退出
+lux/
+├── cmd/lux/main.go             # 入口：加载 .env/config、启动服务、优雅退出
 ├── internal/
 │   ├── config/                 # .env 与 config.json 加载
 │   ├── server/                 # HTTP 路由、Provider / Config / Chat 处理器
@@ -243,7 +245,7 @@ EasyTalk/
 ## Security
 
 - API Key 只保存在后端 `config.json`，浏览器只拿到 Provider 名称与模型列表。
-- 请求始终经 EasyTalk 后端转发，Key 不会出现在 HTML / JavaScript / LocalStorage / 网络响应中。
+- 请求始终经 Lux 后端转发，Key 不会出现在 HTML / JavaScript / LocalStorage / 网络响应中。
 - `.env` 与 `config.json` 已加入 `.gitignore`；CI / Release 不读取任何真实 Key，测试仅使用 Mock 数据，不调用真实收费 API。
 - Release Workflow 仅使用 `${{ github.token }}` 完成发布，不引入第三方 Secrets。
 

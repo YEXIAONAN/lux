@@ -1,4 +1,4 @@
-// English locale — the default UI language for EasyTalk.
+// English locale — the default UI language for Lux.
 export const en = {
   // Sidebar
   'sidebar.currentSession': 'Current Session',
@@ -77,7 +77,7 @@ export const en = {
   'about.description':
     'A self-hosted AI chat client. No registration, no database, no cloud service — chat with your own models through your own API.',
   'about.apiKeyNote':
-    'API keys stay on the EasyTalk host and are never sent to the browser.',
+    'API keys stay on the Lux host and are never sent to the browser.',
 
   // Errors
   'error.invalidKey': 'Invalid API key. Check the provider configuration.',

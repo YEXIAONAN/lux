@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"easytalk/internal/provider"
+	"lux/internal/provider"
 )
 
 // chatRequest is the body the frontend sends to start a chat.

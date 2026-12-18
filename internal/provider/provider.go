@@ -24,7 +24,7 @@ type Message struct {
 	Content string `json:"content"`
 }
 
-// ChatRequest is the subset of the OpenAI-compatible request that EasyTalk uses.
+// ChatRequest is the subset of the OpenAI-compatible request that Lux uses.
 type ChatRequest struct {
 	Model         string         `json:"model"`
 	Messages      []Message      `json:"messages"`
@@ -40,7 +40,7 @@ type StreamOptions struct {
 	IncludeUsage bool `json:"include_usage"`
 }
 
-// Usage is EasyTalk's normalized token usage.
+// Usage is Lux's normalized token usage.
 type Usage struct {
 	InputTokens  int  `json:"input_tokens"`
 	OutputTokens int  `json:"output_tokens"`

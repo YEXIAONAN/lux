@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	"easytalk/internal/config"
+	"lux/internal/config"
 )
 
 // providerSummary is the minimal provider info exposed to the frontend. The

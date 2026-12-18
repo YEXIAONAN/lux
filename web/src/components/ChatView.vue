@@ -53,7 +53,7 @@ watch(
 
     <div ref="listEl" class="messages">
       <div v-if="messages.length === 0" class="empty">
-        <img class="empty-mark" :src="BRANDING.logoMark" alt="EasyTalk" />
+        <img class="empty-mark" :src="BRANDING.logoMark" :alt="BRANDING.name" />
         <h2>{{ t('chat.emptyTitle') }}</h2>
         <p>{{ t('chat.emptyDesc') }}</p>
       </div>

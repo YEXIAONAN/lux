@@ -46,7 +46,7 @@ function fmtTokens(n: number | null): string {
 <template>
   <aside class="sidebar" :class="{ open: mobileOpen }">
     <div class="brand">
-      <img class="logo" :src="BRANDING.logoMark" alt="EasyTalk" />
+      <img class="logo" :src="BRANDING.logoMark" :alt="BRANDING.name" />
       <span class="name">{{ BRANDING.name }}</span>
     </div>
 

@@ -50,4 +50,4 @@ jobs:
       - name: Vet
         run: go vet ./...
       - name: Build
-        run: CGO_ENABLED=0 go build -o easytalk ./cmd/easytalk
+        run: CGO_ENABLED=0 go build -o lux ./cmd/lux

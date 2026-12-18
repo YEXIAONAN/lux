@@ -1,9 +1,9 @@
 // Package buildinfo holds build-time metadata. Version and Commit are overridden
-// at release time via -ldflags "-X easytalk/internal/buildinfo.Version=...".
+// at release time via -ldflags "-X lux/internal/buildinfo.Version=...".
 package buildinfo
 
 // Name is the product name.
-const Name = "EasyTalk"
+const Name = "Lux"
 
 // Version is the semantic version, defaulting to "dev" for local builds.
 var Version = "dev"
@@ -12,4 +12,4 @@ var Version = "dev"
 var Commit = "unknown"
 
 // Repository is the canonical source repository URL.
-const Repository = "https://github.com/YEXIAONAN/EasyTalk"
+const Repository = "https://github.com/YEXIAONAN/lux"
