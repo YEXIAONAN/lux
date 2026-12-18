@@ -36,24 +36,32 @@ func LoadEnv() Env {
 	}
 
 	// OS environment overrides .env.
-	get := func(key string) string {
+	get := func(setting string) string {
+		key := "LUX_" + setting
+		legacyKey := "EASYTALK_" + setting
 		if v, ok := os.LookupEnv(key); ok {
 			return v
 		}
-		return file[key]
+		if v, ok := os.LookupEnv(legacyKey); ok {
+			return v
+		}
+		if v, ok := file[key]; ok {
+			return v
+		}
+		return file[legacyKey]
 	}
 
 	port := 8080
-	if v := get("EASYTALK_PORT"); v != "" {
+	if v := get("PORT"); v != "" {
 		if n, err := strconv.Atoi(v); err == nil {
 			port = n
 		}
 	}
 
 	return Env{
-		Host:       orDefault(get("EASYTALK_HOST"), "0.0.0.0"),
+		Host:       orDefault(get("HOST"), "0.0.0.0"),
 		Port:       port,
-		ConfigPath: orDefault(get("EASYTALK_CONFIG"), "./config.json"),
+		ConfigPath: orDefault(get("CONFIG"), "./config.json"),
 	}
 }
 

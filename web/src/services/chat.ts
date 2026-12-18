@@ -18,7 +18,7 @@ interface ChatOptions {
   onUsage?: (usage: Usage) => void
 }
 
-// sendChat proxies a chat request through the EasyTalk backend. The backend
+// sendChat proxies a chat request through the Lux backend. The backend
 // normalizes OpenAI-compatible SSE into events carrying a `delta` (content
 // chunk) or a `usage` object.
 export async function sendChat(params: ChatParams, opts: ChatOptions = {}): Promise<void> {

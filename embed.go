@@ -1,6 +1,6 @@
-// Package easytalk embeds the compiled frontend assets so EasyTalk can be
+// Package lux embeds the compiled frontend assets so Lux can be
 // distributed as a single binary with no external static files.
-package easytalk
+package lux
 
 import (
 	"embed"

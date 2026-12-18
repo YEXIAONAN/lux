@@ -34,7 +34,7 @@ const licenseUrl = computed(() => `${info.value.repository}/blob/main/LICENSE`)
 
 <template>
   <div class="about">
-    <img class="mark" :src="BRANDING.logoMark" alt="EasyTalk" />
+    <img class="mark" :src="BRANDING.logoMark" :alt="BRANDING.name" />
     <h1>{{ info.name || BRANDING.name }}</h1>
     <p class="version">{{ info.version || '—' }}</p>
     <p class="tagline">{{ t('about.tagline') }}</p>

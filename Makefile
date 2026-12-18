@@ -8,10 +8,10 @@ build-web:
 	cd web && npm ci && npm run build
 
 build-go:
-	go build -ldflags "-X easytalk/internal/buildinfo.Version=$(VERSION)" -o easytalk ./cmd/easytalk
+	go build -ldflags "-X lux/internal/buildinfo.Version=$(VERSION)" -o lux ./cmd/lux
 
 dev:
-	go run ./cmd/easytalk
+	go run ./cmd/lux
 
 test:
 	go test ./...
@@ -23,5 +23,5 @@ release-local:
 	./scripts/build-release.sh
 
 clean:
-	rm -f easytalk
+	rm -f lux
 	rm -rf release

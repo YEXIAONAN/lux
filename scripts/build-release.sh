@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# EasyTalk 发布构建脚本。
+# Lux 发布构建脚本。
 # 从源码完整构建并打包六个平台：Windows / Linux / macOS × amd64 / arm64。
 #
 # 用法:
@@ -9,7 +9,7 @@
 #   ./scripts/build-release.sh v0.1.0
 #
 # 输出:
-#   release/easytalk-<version>-<os>-<arch>.zip / .tar.gz
+#   release/lux-<version>-<os>-<arch>.zip / .tar.gz
 #   release/SHA256SUMS.txt
 #
 # 本脚本只构建打包，不创建 Git Tag、不发布到 GitHub。
@@ -42,17 +42,17 @@ RELEASE_DIR="release"
 rm -rf "$RELEASE_DIR"
 mkdir -p "$RELEASE_DIR"
 
-LDFLAGS="-s -w -X easytalk/internal/buildinfo.Version=${VERSION} -X easytalk/internal/buildinfo.Commit=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+LDFLAGS="-s -w -X lux/internal/buildinfo.Version=${VERSION} -X lux/internal/buildinfo.Commit=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
 
 package() {
   local goos="$1" goarch="$2" ext="${3:-}"
-  local bin="easytalk${ext}"
+  local bin="lux${ext}"
   local staging="$RELEASE_DIR/.staging-${goos}-${goarch}"
-  local archive="easytalk-${VERSION}-${goos}-${goarch}"
+  local archive="lux-${VERSION}-${goos}-${goarch}"
 
   mkdir -p "$staging"
   CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" \
-    go build -trimpath -ldflags "$LDFLAGS" -o "$staging/$bin" ./cmd/easytalk
+    go build -trimpath -ldflags "$LDFLAGS" -o "$staging/$bin" ./cmd/lux
 
   cp config.example.json .env.example README.md "$staging/"
 
@@ -91,7 +91,7 @@ checksum() {
 (
   cd "$RELEASE_DIR"
   : > SHA256SUMS.txt
-  for f in easytalk-"$VERSION"-*.zip easytalk-"$VERSION"-*.tar.gz; do
+  for f in lux-"$VERSION"-*.zip lux-"$VERSION"-*.tar.gz; do
     checksum "$f" >> SHA256SUMS.txt
   done
 )
